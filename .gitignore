@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Project specific
+cookie.txt
+cookies.txt
+*.html
+!static/*.html
+
+# IDE
+.vscode/
+.idea/
+.trae/

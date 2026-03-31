@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>去水印工具 | Douyin, XHS, YouTube</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <div class="glass-card">
+            <header>
+                <h1>智能去水印提取器</h1>
+                <p>支持抖音、小红书、YouTube的图片与视频</p>
+            </header>
+
+            <form id="extract-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-link input-icon"></i>
+                    <input type="text" id="url-input" placeholder="请粘贴分享链接..." required autocomplete="off">
+                    <button type="button" id="paste-btn" title="从剪贴板粘贴">
+                        <i class="fa-regular fa-paste"></i>
+                        <span>粘贴</span>
+                    </button>
+                    <button type="submit" id="submit-btn">
+                        <span class="btn-text">开始提取</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="supported-platforms">
+                <span class="platform"><i class="fa-brands fa-tiktok"></i> 抖音</span>
+                <span class="platform"><i class="fa-solid fa-book-open"></i> 小红书</span>
+                <span class="platform"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>正在云端解析，请稍候...</p>
+            </div>
+
+            <!-- Result -->
+            <div id="result-container" class="result-container hidden">
+                <h3 id="result-title">解析成功</h3>
+                <div id="media-grid" class="media-grid">
+                    <!-- Media items will be injected here -->
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div id="error-container" class="error-container hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p id="error-message">解析失败，请检查链接是否正确</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
